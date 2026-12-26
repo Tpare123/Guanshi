@@ -1,0 +1,12 @@
+node_modules/
+data/
+release/
+dist/
+test-artifacts/
+.downloads/
+.package-stage/
+.codex-backups/
+.env*
+*.log
+*.key
+*.pem

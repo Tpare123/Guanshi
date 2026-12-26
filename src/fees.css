@@ -1,0 +1,18 @@
+.fee-settings summary {cursor:pointer;color:#dfe8f6;font-size:14px}
+.fee-settings summary span {color:#95a8c3;font-size:12px;margin-left:8px}
+.fee-settings section {background:#141922;border:1px solid #313b4d;padding:14px 16px 4px;margin:12px 0;border-radius:6px}
+.fee-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(208px,1fr));gap:12px 20px}
+.fee-grid label {display:grid;grid-template-columns:1fr 89px;align-items:center;color:#c4cfdf;font-size:12px}
+.fee-grid input {width:100%;text-align:right;padding:7px;background:#0f131a;color:#f1f5fa;border-radius:4px;border:1px solid #425068;font-variant-numeric:tabular-nums}
+.fee-grid input:focus {outline:1px solid #ffc866}
+.fee-grid small {grid-column:1/-1;text-align:right;margin-top:2px;color:#91a2bb}
+.fee-grid input[aria-invalid=true],.fee-grid input[aria-invalid=true]+small,.fee-error {border-color:#ec796f;color:#ff9087}
+.fee-check {display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px}
+.fee-settings>button {background:#2c3544;border-radius:4px;padding:7px 12px}
+.cost-detail {margin:8px 0;font-size:12px;color:#a9bbd1}
+.cost-detail summary {cursor:pointer;line-height:1.6}
+.cost-detail table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.cost-detail :is(td,th) {border-bottom:1px solid #313b4d;text-align:right;padding:5px 3px;white-space:nowrap}
+.cost-detail :is(td,th):first-child {text-align:left}
+.cost-detail tr:last-child td {color:#ffcd71}
+.order-plan .net-line {font-size:13px;color:#f1cc81;font-variant-numeric:tabular-nums;line-height:1.7}
