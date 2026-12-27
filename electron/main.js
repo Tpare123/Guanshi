@@ -8,6 +8,7 @@ import {createAutoKol} from './auto-kol.js';
 import {createKolProviders} from './kol-providers.js';
 import {createDerivativeProviders} from './derivative-providers.js';
 import {createFxProviders} from './fx-providers.js';
+import {dataRoot,runtimePaths,storage} from './storage.js';
 import {Store,atomicJSON} from './store.js';
 import {createRoutes} from './source-routes.js';
 import {makeChecker,links} from './updates.js';
@@ -15,8 +16,16 @@ import {groupFor} from '../shared/source-policy.js';
 import {cacheKey,validateWatchlists,validateCandleRequest,MARKETS} from '../shared/model.js';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
-const root=process.env.MARKET_DESK_DATA || (app.isPackaged?path.join(path.dirname(app.getPath('exe')),'data'):path.join(here,'..','data'));
-app.setPath('userData',path.join(root,'chromium'));
+const local=app.isPackaged?path.join(path.dirname(app.getPath('exe')),'data'):path.join(here,'..','data');
+let root;
+try{
+ root=dataRoot(local,app.getPath('appData'));
+ runtimePaths(app,root);
+}catch(e){
+ dialog.showErrorBox('观市 · 数据目录不可用','无法使用数据目录，请检查磁盘与写入权限。\n'+e.message);
+ app.exit(1);
+ throw e;
+}
 app.setAppUserModelId('local.marketdesk.app');
 let win,store,providers,routes,direct,sourceVersion=0;
 const sourceFile=path.join(root,'sources.json');
@@ -82,7 +91,14 @@ async function readText(url,encoding='utf-8'){
 function register(name,fn){ipcMain.handle(name,async(event,...args)=>{try{if(event.sender!==win?.webContents)throw Error('无效的窗口请求');return {ok:true,value:await fn(...args)};}catch(e){return {ok:false,error:e.message};}});}
 async function applyProxy(proxy){await session.defaultSession.setProxy(proxy?{mode:'fixed_servers',proxyRules:proxy}:{mode:'system'});await session.defaultSession.closeAllConnections();}
 async function setup(){
- store=new Store(root);await store.init();await applyProxy(store.state.proxy);await initSources();providers=createProviders(readText);
+ store=new Store(root);await store.init();
+ const disk=storage(root,store);
+ if(Object.keys(disk.info().issues).length)store.warning+=' 存储目录不可用，请检查软件设置。';
+ register('storage:manage',(action,key)=>disk.control(action,key,async label=>{
+  const result=await dialog.showOpenDialog(win,{title:'选择'+label+'的上级文件夹',properties:['openDirectory','createDirectory']});
+  return result.canceled?null:result.filePaths[0];
+ },dir=>shell.openPath(dir)));
+ await applyProxy(store.state.proxy);await initSources();providers=createProviders(readText);
  register('state:get',()=>({state:store.state,warning:store.warning,dataPath:root,version:app.getVersion()}));
  register('state:save',async value=>{const old=store.state.proxy;const state=await store.saveState(value);if(state.proxy!==old){await applyProxy(state.proxy);recent.clear();sourceVersion++;routes.test().catch(()=>{});}return state;});
  register('market:search',(market,query,kind)=>providers.search(market,query,kind));
@@ -119,11 +135,11 @@ async function setup(){
    }
    if(g!=='okx'&&routes.status().choices[g]!==selected)throw Error('已切换数据源，请等待刷新');
    // A new intraday session replaces yesterday's timeline rather than joining the two days.
-   if(request.period==='time') {store.cache.delete(key);await fs.unlink(path.join(root,'cache',key+'.json')).catch(()=>{});}
+   if(request.period==='time') {store.cache.delete(key);if(store.cacheDir)await fs.unlink(path.join(store.cacheDir,key+'.json')).catch(()=>{});}
    return await store.putCache(key,response,Boolean(request.before));
   }catch(e){if(cached?.bars.length&&(g==='okx'||!selected||cached.source===selected))return {...cached,stale:true,error:e.message,note:'网络读取失败，显示上次缓存。'+(cached.note||'')};throw e;}
  });
- register('watch:export',async()=>{const result=await dialog.showSaveDialog(win,{title:'导出三个市场的自选',defaultPath:'观市自选.json',filters:[{name:'自选备份',extensions:['json']}]});if(result.canceled)return null;await atomicJSON(result.filePath,{app:'market-desk',version:1,exportedAt:new Date().toISOString(),watchlists:store.state.watchlists});return result.filePath;});
+ register('watch:export',async()=>{const result=await dialog.showSaveDialog(win,{title:'导出三个市场的自选',defaultPath:disk.exportPath(),filters:[{name:'自选备份',extensions:['json']}]});if(result.canceled)return null;await atomicJSON(result.filePath,{app:'market-desk',version:1,exportedAt:new Date().toISOString(),watchlists:store.state.watchlists});return result.filePath;});
  register('watch:import',async()=>{const result=await dialog.showOpenDialog(win,{title:'导入自选备份',properties:['openFile'],filters:[{name:'自选备份',extensions:['json']}]});if(result.canceled)return null;const file=result.filePaths[0];if((await fs.stat(file)).size>2*1024*1024)throw Error('备份文件超过2MB');const data=JSON.parse(await fs.readFile(file,'utf8'));if(data.app!=='market-desk'||data.version!==1)throw Error('请选择观市导出的自选备份');const incoming=validateWatchlists(data.watchlists),watchlists={};for(const m of MARKETS)watchlists[m]=[...new Map([...store.state.watchlists[m],...incoming[m]].map(x=>[x.id,x])).values()];await store.saveState({...store.state,watchlists});return store.state;});
  register('app:updates',makeChecker((url,opts)=>net.fetch(url,opts),app.getVersion()));
  register('app:external',name=>{const urls={...links,tradingview:'https://www.tradingview.com/',okx:'https://www.okx.com/trade-spot/btc-usdt',tencent:'https://gu.qq.com/'};if(!Object.hasOwn(urls,name))throw Error('未知链接');return shell.openExternal(urls[name]);});

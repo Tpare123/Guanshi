@@ -108,6 +108,12 @@ Windows x64 with a Chinese UI. Tested on Windows 11 x64. Windows 10 and ARM rema
 
 Click the GitHub icon at top right to check releases. Exit, back up `data`, extract a new copy separately and copy the data across. Retain the previous folder and backup for rollback. Back up your files before removing the extracted directory to uninstall.
 
+## Storage in the 1.8.0 source tree
+
+Open the top-right settings gear → 存储位置 (Storage). Open the data folder, choose separate locations for market cache and watchlist exports, or restore defaults. Choose a parent directory. Changes apply immediately in dedicated subfolders. Old files stay in place. Reconnect an offline drive or reset the path.
+
+Existing profiles are retained. The default is `data` next to the executable. New installations on C: or in a read-only location try another writable fixed drive first. Check the actual path in Settings. Read 目录说明.txt inside the data folder. Back up the active profile, any 数据位置.json redirect and external exports separately. Keep these files private. The v1.7.0 download still uses its original paths.
+
 ## Build, license and feedback
 
 Use Node.js 24 and npm on Windows x64. In a clean copy run `npm ci`, `npm test`, `npm run build`, then `npm start`. To package v1.7.0, place the official [Electron v45.1.0](https://github.com/electron/electron/releases/tag/v45.1.0) electron-v45.1.0-win32-x64.zip in `.downloads` and run `npm run package`. The script verifies the runtime checksum.

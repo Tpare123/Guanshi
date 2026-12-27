@@ -1,6 +1,7 @@
 const {contextBridge,ipcRenderer}=require('electron');
 async function invoke(name,...args){const r=await ipcRenderer.invoke(name,...args);if(!r.ok)throw Error(r.error);return r.value;}
 contextBridge.exposeInMainWorld('marketDesk',{
+ storage:(action,key)=>invoke('storage:manage',action,key),
  checkUpdates:()=>invoke('app:updates'),
  sourceStatus:()=>invoke('sources:status'),testSources:()=>invoke('sources:test'),selectSource:p=>invoke('sources:select',p),
  onSources:fn=>{const listener=(_e,value)=>fn(value);ipcRenderer.on('sources:update',listener);return ()=>ipcRenderer.removeListener('sources:update',listener);},
