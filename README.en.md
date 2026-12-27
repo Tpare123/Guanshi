@@ -7,7 +7,7 @@
 > [!CAUTION]
 > **Investing involves risk. Forecasts, trade ideas, entries, targets and stops are for reference only. Nothing here constitutes investment advice or a return guarantee. You bear all gains and losses. Guanshi never places orders.**
 
-Windows x64 · Chinese interface · v1.7.0 portable ZIP, about 155 MiB · No AI API key or trading account required · Internet needed for fresh quotes
+Windows x64 · Chinese interface · v1.8.0 portable ZIP, about 155 MiB · No AI API key or trading account required · Internet needed for fresh quotes
 
 <a id="demo"></a>
 ## One scan, four instruments, three different outcomes
@@ -67,7 +67,7 @@ Expect `ready 98 96 102` followed by `wait` and a reason in Chinese. This isolat
 
 ## First run and Chinese controls
 
-1. Get the Windows ZIP and SHA256SUMS.txt from [Releases](https://github.com/Tpare123/Guanshi/releases/latest). For v1.7.0, compare `Get-FileHash .\Guanshi-1.7.0-Windows-x64.zip` in PowerShell with the checksum. The build is unsigned. A hash verifies file consistency only. Extract fully to a writable folder and open `MarketDesk.exe`.
+1. Get the Windows ZIP and SHA256SUMS.txt from [Releases](https://github.com/Tpare123/Guanshi/releases/latest). For v1.8.0, compare `Get-FileHash .\Guanshi-1.8.0-Windows-x64.zip` in PowerShell with the checksum. The build is unsigned. A hash verifies file consistency only. Extract fully to a writable folder and open `MarketDesk.exe`.
 2. Open 数据源 (Data sources) for startup latency tests. A-share daily, minute and intraday sources are selected separately. OKX routing keeps the contract unchanged. Check timestamps and cache warnings when a route fails.
 3. Search by name or symbol and add to 自选 (Watchlist). Scroll to zoom and drag to review older bars. Toggle MA, EMA, Bollinger Bands, volume, MACD, KDJ and RSI. US equity perpetual contracts differ from share ownership.
 4. Open 趋势分析 (Trend) or 挂单建议 (Order ideas) and select 刷新分析 (Refresh analysis). Short and long mean 10 and 60 bars. The intraday line uses one-minute bars. Compare the live estimate with the last closed bar, support, resistance and historical range. The quote keeps moving while the analysis snapshot stays fixed.
@@ -102,21 +102,21 @@ Use 汇率 (FX). Edit either amount, swap currencies or change decimal precision
 
 **What systems are supported and where is my data?**
 
-Windows x64 with a Chinese UI. Tested on Windows 11 x64. Windows 10 and ARM remain unverified. If scaling clips controls, maximize the window or lower display scaling. Watchlists, preferences and caches live in `data` beside the executable. Quote providers can see your network address, requested symbols and queries. Manual update checks contact GitHub without sending watchlists. Remove accounts, proxy settings, paths and personal watchlists before sharing screenshots.
+Windows x64 with a Chinese UI. Tested on Windows 11 x64. Windows 10 and ARM remain unverified. If scaling clips controls, maximize the window or lower display scaling. Watchlists, preferences and caches normally live in `data` beside the executable. Quote providers can see your network address, requested symbols and queries. Manual update checks contact GitHub without sending watchlists. Remove accounts, proxy settings, paths and personal watchlists before sharing screenshots.
 
 **How do I update or uninstall?**
 
 Click the GitHub icon at top right to check releases. Exit, back up `data`, extract a new copy separately and copy the data across. Retain the previous folder and backup for rollback. Back up your files before removing the extracted directory to uninstall.
 
-## Storage in the 1.8.0 source tree
+## Storage in v1.8.0
 
 Open the top-right settings gear → 存储位置 (Storage). Open the data folder, choose separate locations for market cache and watchlist exports, or restore defaults. Choose a parent directory. Changes apply immediately in dedicated subfolders. Old files stay in place. Reconnect an offline drive or reset the path.
 
-Existing profiles are retained. The default is `data` next to the executable. New installations on C: or in a read-only location try another writable fixed drive first. Check the actual path in Settings. Read 目录说明.txt inside the data folder. Back up the active profile, any 数据位置.json redirect and external exports separately. Keep these files private. The v1.7.0 download still uses its original paths.
+Existing profiles are retained. The default is `data` next to the executable. New installations on C: or in a read-only location try another writable fixed drive first. Check the actual path in Settings. Read 目录说明.txt inside the data folder. Back up the active profile, any 数据位置.json redirect and external exports separately. Keep these files private. Copy the old data folder before first launch when upgrading from v1.7.0.
 
 ## Build, license and feedback
 
-Use Node.js 24 and npm on Windows x64. In a clean copy run `npm ci`, `npm test`, `npm run build`, then `npm start`. To package v1.7.0, place the official [Electron v45.1.0](https://github.com/electron/electron/releases/tag/v45.1.0) electron-v45.1.0-win32-x64.zip in `.downloads` and run `npm run package`. The script verifies the runtime checksum.
+Use Node.js 24 and npm on Windows x64. In a clean copy run `npm ci`, `npm test`, `npm run build`, then `npm start`. To package v1.8.0, place the official [Electron v45.1.0](https://github.com/electron/electron/releases/tag/v45.1.0) electron-v45.1.0-win32-x64.zip in `.downloads` and run `npm run package`. The script verifies the runtime checksum.
 
 Created by **Tpare123** with Codex assistance. Thanks to Electron, React, TradingView Lightweight Charts and GitHub Octicons. Sources include Tencent, Eastmoney, Sina and OKX. Check local availability and provider terms. The [MIT license](LICENSE) covers original code only. Data redistribution and trademarks are subject to separate terms. See [third-party notices](THIRD_PARTY_NOTICES.md).
 

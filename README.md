@@ -7,7 +7,7 @@
 > [!CAUTION]
 > **投资有风险，盈亏自负。所有预测、投资建议、挂单价、止盈和止损仅供参考，不构成投资建议或收益承诺。程序不下单。**
 
-Windows x64 · 中文界面 · v1.7.0 约 155 MiB · 无需 AI API Key 或交易账户 · 行情需要联网
+Windows x64 · 中文界面 · v1.8.0 约 155 MiB · 无需 AI API Key 或交易账户 · 行情需要联网
 
 *Windows watchlist screener for China A-shares, OKX equity perpetuals and crypto. Compare trend signals, fee-adjusted risk/reward and missing evidence in one scan.*
 
@@ -71,7 +71,7 @@ for (const low of [110, 100.5]) {
 
 ## 从第一次打开到复盘一组自选
 
-1. **核对下载。** 在 [正式发布页](https://github.com/Tpare123/Guanshi/releases/latest) 选择 Windows x64 ZIP 和 SHA256SUMS.txt。v1.7.0 可用 PowerShell 执行 `Get-FileHash .\Guanshi-1.7.0-Windows-x64.zip`。核对哈希后完整解压到可写目录，打开 `MarketDesk.exe`。当前版本未签名，哈希只用于核对文件内容。
+1. **核对下载。** 在 [正式发布页](https://github.com/Tpare123/Guanshi/releases/latest) 选择 Windows x64 ZIP 和 SHA256SUMS.txt。v1.8.0 可用 PowerShell 执行 `Get-FileHash .\Guanshi-1.8.0-Windows-x64.zip`。核对哈希后完整解压到可写目录，打开 `MarketDesk.exe`。当前版本未签名，哈希只用于核对文件内容。
 2. **检查行情。** 右上角「数据源」查看启动测速。A 股按日线、分钟、分时分别选择来源。OKX 线路切换保留同一合约。网络不通、报价过期或显示缓存时，先核对时间再分析。
 3. **建立自选。** 搜索名称或代码，加到对应市场。用滚轮缩放、拖动查看历史，按需打开 MA、EMA、BOLL、成交量、MACD、KDJ 或 RSI。美股合约跟踪的是 OKX 永续合约，与持有美股股票有区别。
 4. **看单个品种。** 在「趋势分析」或「挂单建议」点击「刷新分析」。短期看 10 根，长期看 60 根，分时按 1 分钟分析。比较实时预判与最近收盘确认，再查看支撑、阻力及历史范围。行情继续走，分析保留手动刷新时的快照。
@@ -106,23 +106,23 @@ for (const low of [110, 100.5]) {
 
 **支持哪些电脑？数据放在哪？**
 
-当前发布 Windows x64 中文版，已在 Windows 11 x64 测试。Windows 10 和 ARM 未实机验证。高缩放时可先最大化窗口或减小缩放。自选、设置、缓存保存在程序旁的 `data`。行情服务方可见请求的品种、搜索词和网络地址。手动检查更新访问 GitHub，不发送自选。反馈时请移除账号、代理、私人路径和自选截图。
+当前发布 Windows x64 中文版，已在 Windows 11 x64 测试。Windows 10 和 ARM 未实机验证。高缩放时可先最大化窗口或减小缩放。自选、设置、缓存默认保存在程序旁的 `data`。行情服务方可见请求的品种、搜索词和网络地址。手动检查更新访问 GitHub，不发送自选。反馈时请移除账号、代理、私人路径和自选截图。
 
 **如何升级或卸载？**
 
 点右上角 GitHub 标志检查更新。退出程序，备份 `data`，将新版解压到新目录并复制数据。确认正常再清理旧版，回退用原目录和原备份。卸载前先备份，再删除解压目录。
 
-## 存储位置（1.8.0 源码版）
+## 存储位置（v1.8.0）
 
 右上角齿轮 → **存储位置**。可直接打开数据目录，分别更改行情缓存、自选导出默认目录，或恢复默认。选择上级文件夹后会创建专用子目录。选择立即生效，原文件不搬移，旧缓存切回原目录后可再次读取。导出时仍可另选文件。目录离线时请重新连接或恢复默认。
 
 - 默认使用程序旁的 `data`，保留已有目录。首次运行如果程序位于 C 盘或目录不可写，会优先尝试其他可用固定盘的「观市数据」目录。没有其他可写位置时才回退到程序目录或当前用户应用数据目录。请以设置里显示的路径为准。
 - 打开数据目录里的「目录说明.txt」查看用途。升级前请备份真实数据目录及外部导出文件，保留重定向文件「数据位置.json」（如有）。勿公开自选、缓存、代理或路径配置。
-- 此节对应 1.8.0 源码。v1.7.0 下载包仍使用原有路径规则。
+- 从 v1.7.0 升级时，请在首次运行新版前将原 data 复制到新版程序旁。
 
 ## 开发、许可与反馈
 
-Windows x64、Node.js 24 和 npm。在干净副本依次执行 `npm ci`、`npm test`、`npm run build`、`npm start`。打包 v1.7.0 前，从 [Electron v45.1.0](https://github.com/electron/electron/releases/tag/v45.1.0) 下载 electron-v45.1.0-win32-x64.zip 到 `.downloads`，运行 `npm run package`。脚本核对运行时哈希。
+Windows x64、Node.js 24 和 npm。在干净副本依次执行 `npm ci`、`npm test`、`npm run build`、`npm start`。打包 v1.8.0 前，从 [Electron v45.1.0](https://github.com/electron/electron/releases/tag/v45.1.0) 下载 electron-v45.1.0-win32-x64.zip 到 `.downloads`，运行 `npm run package`。脚本核对运行时哈希。
 
 制作人 **Tpare123**，开发使用 Codex 辅助。感谢 Electron、React、TradingView Lightweight Charts 和 GitHub Octicons。行情来源包括腾讯、东方财富、新浪及 OKX 等。使用前请核对所在地与服务方条款。[MIT](LICENSE) 仅覆盖项目原创代码，行情再分发与商标使用权请查阅各自条款。见 [第三方说明](THIRD_PARTY_NOTICES.md)。
 
